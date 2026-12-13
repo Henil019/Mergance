@@ -1,0 +1,149 @@
+@{
+    ViewData["Title"] = "Compare Entities";
+    var company1 = ViewBag.Company1;
+    var company2 = ViewBag.Company2;
+
+    string FormatCurrency(decimal amount)
+    {
+        if (Math.Abs(amount) >= 1000000000) 
+            return "$" + (amount / 1000000000).ToString("0.##") + "B";
+        if (Math.Abs(amount) >= 1000000) 
+            return "$" + (amount / 1000000).ToString("0.##") + "M";
+        return "$" + amount.ToString("N0");
+    }
+}
+
+<div class="container py-5">
+    <!-- Header -->
+    <div class="text-center mb-5 border-bottom border-dark pb-5">
+        <h2 class="fw-normal mb-4 text-dark" style="font-family: 'Times New Roman', Times, serif; letter-spacing: -0.5px;">Strategic Entity Comparison</h2>
+        <div class="d-flex justify-content-center align-items-center gap-5 mt-4">
+            <div class="text-end" style="width: 200px;">
+                <h4 class="fw-normal mb-1 text-dark" style="font-family: 'Times New Roman', Times, serif;">@company1.Name</h4>
+                <span class="border border-dark text-dark px-2 py-1 text-uppercase fw-bold" style="font-size: 0.7rem; letter-spacing: 1px;">@company1.Ticker</span>
+            </div>
+            <div class="bg-white border border-dark rounded-circle d-flex justify-content-center align-items-center" style="width: 40px; height: 40px;">
+                <span class="fw-normal text-dark text-uppercase" style="font-family: 'Times New Roman', Times, serif; font-size: 0.8rem; font-style: italic;">vs</span>
+            </div>
+            <div class="text-start" style="width: 200px;">
+                <h4 class="fw-normal mb-1 text-dark" style="font-family: 'Times New Roman', Times, serif;">@company2.Name</h4>
+                <span class="border border-dark text-dark px-2 py-1 text-uppercase fw-bold" style="font-size: 0.7rem; letter-spacing: 1px;">@company2.Ticker</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Table Card -->
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-dark border-top-0 border-end-0 border-start-0 rounded-0 bg-transparent">
+                <table class="table table-hover mb-0 align-middle">
+                    <thead>
+                        <tr class="border-bottom border-dark border-2">
+                            <th class="py-3 ps-4 w-25 border-0 text-dark small text-uppercase fw-bold" style="letter-spacing: 1px;">Evaluation Metric</th>
+                            <th class="py-3 text-center w-35 border-0 text-dark fs-5 fw-normal" style="font-family: 'Times New Roman', Times, serif;">@company1.Ticker</th>
+                            <th class="py-3 text-center w-35 border-0 text-dark fs-5 fw-normal" style="font-family: 'Times New Roman', Times, serif;">@company2.Ticker</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Financial Category -->
+                        <tr class="bg-light border-bottom border-light">
+                            <td colspan="3" class="ps-4 py-2 text-dark fw-bold small text-uppercase" style="letter-spacing: 2px;">Financial Integrity</td>
+                        </tr>
+                        <tr class="border-bottom border-light">
+                            <td class="ps-4 py-4 fw-normal text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Total Revenue</td>
+                            <td class="text-center py-4 fw-normal text-dark fs-5" style="font-family: 'Times New Roman', Times, serif;">@FormatCurrency(company1.Revenue)</td>
+                            <td class="text-center py-4 fw-normal text-dark fs-5" style="font-family: 'Times New Roman', Times, serif;">@FormatCurrency(company2.Revenue)</td>
+                        </tr>
+                        <tr class="border-bottom border-light">
+                            <td class="ps-4 py-4 fw-normal text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Net Profit</td>
+                            <td class="text-center py-4 fw-normal text-success-corporate fs-5" style="font-family: 'Times New Roman', Times, serif;">@FormatCurrency(company1.Profit)</td>
+                            <td class="text-center py-4 fw-normal text-success-corporate fs-5" style="font-family: 'Times New Roman', Times, serif;">@FormatCurrency(company2.Profit)</td>
+                        </tr>
+                        <tr class="border-bottom border-light">
+                            <td class="ps-4 py-4 fw-normal text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Total Debt</td>
+                            <td class="text-center py-4 fw-normal text-danger-corporate fs-5" style="font-family: 'Times New Roman', Times, serif;">@FormatCurrency(company1.Debt)</td>
+                            <td class="text-center py-4 fw-normal text-danger-corporate fs-5" style="font-family: 'Times New Roman', Times, serif;">@FormatCurrency(company2.Debt)</td>
+                        </tr>
+                        <tr class="border-bottom border-light">
+                            <td class="ps-4 py-4 fw-normal text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Cash Position</td>
+                            <td class="text-center py-4 fw-normal text-dark fs-5" style="font-family: 'Times New Roman', Times, serif;">@FormatCurrency(company1.Cash)</td>
+                            <td class="text-center py-4 fw-normal text-dark fs-5" style="font-family: 'Times New Roman', Times, serif;">@FormatCurrency(company2.Cash)</td>
+                        </tr>
+                        <tr class="border-bottom border-light">
+                            <td class="ps-4 py-4 fw-normal text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">YOY Expansion</td>
+                            <td class="text-center py-4 fw-normal fs-5 @(company1.GrowthRate > 0 ? "text-success-corporate" : "text-danger-corporate")" style="font-family: 'Times New Roman', Times, serif;">@company1.GrowthRate.ToString("0.##")%</td>
+                            <td class="text-center py-4 fw-normal fs-5 @(company2.GrowthRate > 0 ? "text-success-corporate" : "text-danger-corporate")" style="font-family: 'Times New Roman', Times, serif;">@company2.GrowthRate.ToString("0.##")%</td>
+                        </tr>
+                        <tr class="border-bottom border-light">
+                            <td class="ps-4 py-4 fw-normal text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Operating Margin</td>
+                            <td class="text-center py-4 fw-normal fs-5 @(company1.ProfitMargin > 0 ? "text-success-corporate" : "text-danger-corporate")" style="font-family: 'Times New Roman', Times, serif;">@company1.ProfitMargin.ToString("0.##")%</td>
+                            <td class="text-center py-4 fw-normal fs-5 @(company2.ProfitMargin > 0 ? "text-success-corporate" : "text-danger-corporate")" style="font-family: 'Times New Roman', Times, serif;">@company2.ProfitMargin.ToString("0.##")%</td>
+                        </tr>
+
+                        <!-- News Category -->
+                        <tr class="bg-light border-bottom border-light">
+                            <td colspan="3" class="ps-4 py-2 text-dark fw-bold small text-uppercase" style="letter-spacing: 2px;">Market Sentiment</td>
+                        </tr>
+                        <tr class="border-bottom border-light">
+                            <td class="ps-4 py-4 fw-normal text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Favorable Coverage</td>
+                            <td class="text-center py-4 fw-normal text-success-corporate fs-5" style="font-family: 'Times New Roman', Times, serif;">@ViewBag.PositiveNews1</td>
+                            <td class="text-center py-4 fw-normal text-success-corporate fs-5" style="font-family: 'Times New Roman', Times, serif;">@ViewBag.PositiveNews2</td>
+                        </tr>
+                        <tr class="border-bottom border-light">
+                            <td class="ps-4 py-4 fw-normal text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Adverse Coverage</td>
+                            <td class="text-center py-4 fw-normal text-danger-corporate fs-5" style="font-family: 'Times New Roman', Times, serif;">@ViewBag.NegativeNews1</td>
+                            <td class="text-center py-4 fw-normal text-danger-corporate fs-5" style="font-family: 'Times New Roman', Times, serif;">@ViewBag.NegativeNews2</td>
+                        </tr>
+
+                        <!-- Scoring Category -->
+                        <tr class="bg-light border-bottom border-light">
+                            <td colspan="3" class="ps-4 py-2 text-dark fw-bold small text-uppercase" style="letter-spacing: 2px;">Algorithmic Scoring</td>
+                        </tr>
+                        <tr class="border-bottom border-light">
+                            <td class="ps-4 py-4 fw-normal text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Aggregate Directive</td>
+                            <td class="text-center py-4">
+                                @{
+                                    var sig1 = ViewBag.Signal1?.ToString();
+                                    var sigClass1 = sig1 == "Positive" || sig1 == "Strong Buy" ? "text-success-corporate" : sig1 == "Negative" || sig1 == "Sell" ? "text-danger-corporate" : "text-dark";
+                                }
+                                <span class="fw-bold text-uppercase @sigClass1" style="font-size: 0.75rem; letter-spacing: 1px;">@sig1</span>
+                            </td>
+                            <td class="text-center py-4">
+                                @{
+                                    var sig2 = ViewBag.Signal2?.ToString();
+                                    var sigClass2 = sig2 == "Positive" || sig2 == "Strong Buy" ? "text-success-corporate" : sig2 == "Negative" || sig2 == "Sell" ? "text-danger-corporate" : "text-dark";
+                                }
+                                <span class="fw-bold text-uppercase @sigClass2" style="font-size: 0.75rem; letter-spacing: 1px;">@sig2</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4 py-4 fw-normal text-secondary text-uppercase border-bottom-0" style="font-size: 0.75rem; letter-spacing: 1px;">Composite Score</td>
+                            <td class="text-center py-4 border-bottom-0">
+                                <h3 class="fw-normal mb-1 text-dark" style="font-family: 'Times New Roman', Times, serif;">@ViewBag.Score1<span class="text-muted fs-6">/100</span></h3>
+                                <small class="text-secondary fw-bold text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">@ViewBag.Category1</small>
+                            </td>
+                            <td class="text-center py-4 border-bottom-0">
+                                <h3 class="fw-normal mb-1 text-dark" style="font-family: 'Times New Roman', Times, serif;">@ViewBag.Score2<span class="text-muted fs-6">/100</span></h3>
+                                <small class="text-secondary fw-bold text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">@ViewBag.Category2</small>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a asp-action="Dashboard" class="btn btn-outline-dark rounded-0 px-5 py-2 text-uppercase fw-bold" style="font-size: 0.75rem; letter-spacing: 1px;">
+                    Return to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body { background-color: #fcfcfc; }
+    .w-35 { width: 35% !important; }
+    .text-success-corporate { color: #1b5e20 !important; }
+    .text-danger-corporate { color: #b71c1c !important; }
+    .table-hover tbody tr:hover { background-color: #f9f9f9 !important; }
+</style>

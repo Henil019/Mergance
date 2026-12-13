@@ -1,0 +1,56 @@
+﻿@model List<Mergance.Models.Company>
+
+@{
+    ViewData["Title"] = "Add Target Entity";
+}
+
+<div class="container py-5 px-lg-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-dark rounded-0 bg-white shadow-sm mt-4">
+                <div class="card-header bg-transparent border-bottom border-light p-4 pb-3">
+                    <div class="d-flex justify-content-between align-items-end">
+                        <div>
+                            <h4 class="fw-normal mb-1 text-dark" style="font-family: 'Times New Roman', Times, serif;">Link Target Entity</h4>
+                            <p class="mb-0 text-secondary text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">Transaction: @ViewBag.Deal.DealName</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="AddCompany" method="post">
+                        <input type="hidden" name="dealId" value="@ViewBag.Deal.Id" />
+
+                        <div class="mb-5">
+                            <label class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">Select Entity from Portfolio</label>
+                            <select name="companyId" class="form-select rounded-0 border-dark bg-white py-2" required>
+                                <option value="">-- Select Target Entity --</option>
+                                @foreach (var company in Model)
+                                {
+                                    <option value="@company.Id">
+                                        @company.Name (@company.Ticker)
+                                    </option>
+                                }
+                            </select>
+                            <small class="text-muted d-block mt-2" style="font-size: 0.75rem;">Only entities already registered in the equities portfolio can be associated with a transaction.</small>
+                        </div>
+                       
+                        <div class="d-grid gap-3 d-md-flex justify-content-md-end border-top border-light pt-4">
+                            <a asp-action="Details" asp-route-id="@ViewBag.Deal.Id" class="btn btn-outline-dark rounded-0 px-4 py-2 text-uppercase fw-bold" style="font-size: 0.7rem; letter-spacing: 1px;">Cancel Operation</a>
+                            <button type="submit" class="btn btn-dark rounded-0 px-5 py-2 text-uppercase fw-bold" style="font-size: 0.7rem; letter-spacing: 1px;">
+                                Establish Link
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body { background-color: #fcfcfc; }
+    .form-select:focus {
+        border-color: #1a1a1a !important;
+        box-shadow: none !important;
+    }
+</style>

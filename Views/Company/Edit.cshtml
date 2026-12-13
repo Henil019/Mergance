@@ -1,0 +1,118 @@
+﻿@model Mergance.Models.Company
+
+@{
+    ViewData["Title"] = "Update Entity";
+}
+
+<div class="container py-5 px-lg-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-dark rounded-0 bg-white shadow-sm">
+                <div class="card-header bg-transparent border-bottom border-light p-4 pb-3">
+                    <div class="d-flex justify-content-between align-items-end">
+                        <h4 class="fw-normal mb-0 text-dark" style="font-family: 'Times New Roman', Times, serif;">Update Entity Profile</h4>
+                        <a asp-action="Index" class="btn btn-outline-dark rounded-0 px-3 py-1 text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">Return to Portfolio</a>
+                    </div>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-0 border-dark text-danger-corporate bg-light"></div>
+                        <input type="hidden" asp-for="Id" />
+
+                        <h5 class="fw-normal mb-4 text-dark text-uppercase border-bottom border-light pb-2" style="font-size: 0.85rem; letter-spacing: 1px;">Core Information</h5>
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="Name" class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">Legal Entity Name</label>
+                                <input asp-for="Name" class="form-control rounded-0 border-dark bg-white" />
+                                <span asp-validation-for="Name" class="text-danger-corporate small mt-1 d-block"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Ticker" class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">Ticker Symbol</label>
+                                <input asp-for="Ticker" class="form-control rounded-0 border-dark bg-white" style="text-transform: uppercase;" />
+                                <span asp-validation-for="Ticker" class="text-danger-corporate small mt-1 d-block"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Industry" class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">Sector / Industry</label>
+                                <input asp-for="Industry" class="form-control rounded-0 border-dark bg-white" />
+                                <span asp-validation-for="Industry" class="text-danger-corporate small mt-1 d-block"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Country" class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">Jurisdiction</label>
+                                <input asp-for="Country" class="form-control rounded-0 border-dark bg-white" />
+                                <span asp-validation-for="Country" class="text-danger-corporate small mt-1 d-block"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Website" class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">Corporate Website</label>
+                            <input asp-for="Website" class="form-control rounded-0 border-dark bg-white" />
+                            <span asp-validation-for="Website" class="text-danger-corporate small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="mb-5">
+                            <label asp-for="Description" class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">Corporate Abstract</label>
+                            <textarea asp-for="Description" class="form-control rounded-0 border-dark bg-white" rows="4"></textarea>
+                            <span asp-validation-for="Description" class="text-danger-corporate small mt-1 d-block"></span>
+                        </div>
+
+                        <h5 class="fw-normal mb-3 text-dark text-uppercase border-bottom border-light pb-2 mt-5" style="font-size: 0.85rem; letter-spacing: 1px;">Financial Data Manual Override</h5>
+                        <p class="text-secondary small mb-4" style="font-size: 0.8rem;">Note: Financials are automatically synchronized via SEC filings. Manual adjustment is strictly for off-cycle corrections.</p>
+                        
+                        <div class="row g-4 mb-5">
+                            <div class="col-md-4">
+                                <label asp-for="Revenue" class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">Revenue ($)</label>
+                                <input asp-for="Revenue" type="number" step="any" class="form-control rounded-0 border-dark bg-white" />
+                                <span asp-validation-for="Revenue" class="text-danger-corporate small mt-1 d-block"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Profit" class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">Net Profit ($)</label>
+                                <input asp-for="Profit" type="number" step="any" class="form-control rounded-0 border-dark bg-white" />
+                                <span asp-validation-for="Profit" class="text-danger-corporate small mt-1 d-block"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Debt" class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">Total Debt ($)</label>
+                                <input asp-for="Debt" type="number" step="any" class="form-control rounded-0 border-dark bg-white" />
+                                <span asp-validation-for="Debt" class="text-danger-corporate small mt-1 d-block"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Cash" class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">Cash & Equivalents ($)</label>
+                                <input asp-for="Cash" type="number" step="any" class="form-control rounded-0 border-dark bg-white" />
+                                <span asp-validation-for="Cash" class="text-danger-corporate small mt-1 d-block"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="GrowthRate" class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">YOY Growth (%)</label>
+                                <input asp-for="GrowthRate" type="number" step="any" class="form-control rounded-0 border-dark bg-white" />
+                                <span asp-validation-for="GrowthRate" class="text-danger-corporate small mt-1 d-block"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="ProfitMargin" class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">Operating Margin (%)</label>
+                                <input asp-for="ProfitMargin" type="number" step="any" class="form-control rounded-0 border-dark bg-white" />
+                                <span asp-validation-for="ProfitMargin" class="text-danger-corporate small mt-1 d-block"></span>
+                            </div>
+                        </div>
+                       
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end border-top border-light pt-4">
+                            <a asp-action="Index" class="btn btn-outline-dark rounded-0 px-4 py-2 text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Cancel Edit</a>
+                            <button type="submit" class="btn btn-dark rounded-0 px-5 py-2 text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">
+                                Commit Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body { background-color: #fcfcfc; }
+    .text-danger-corporate { color: #b71c1c !important; }
+    .form-control:focus {
+        border-color: #1a1a1a !important;
+        box-shadow: none !important;
+    }
+</style>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

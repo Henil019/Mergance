@@ -1,0 +1,63 @@
+﻿
+@{
+    ViewData["Title"] = "Deal AI Analysis";
+
+    var deal = ViewBag.Deal;
+    var analysis = ViewBag.Analysis;
+    var error = ViewBag.Error;
+}
+
+<h2>Deal AI Analysis</h2>
+
+<hr />
+
+@if (deal != null)
+{
+    <h4>@deal.DealName</h4>
+
+    <p>
+        <strong>Deal Type:</strong> @deal.DealType
+    </p>
+
+    <p>
+        <strong>Industry:</strong> @deal.Industry
+    </p>
+}
+
+@if (!string.IsNullOrEmpty(error))
+{
+    <div class="alert alert-warning">
+        @error
+    </div>
+}
+else if (!string.IsNullOrEmpty(analysis))
+{
+    <div class="card">
+        <div class="card-body">
+
+            <h4>AI Deal Assessment</h4>
+
+            <hr />
+
+            <div style="white-space: pre-line;">
+                @analysis
+            </div>
+
+        </div>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        No AI analysis is available.
+    </div>
+}
+
+<br />
+
+<a asp-action="Details"
+   asp-route-id="@deal?.Id"
+   class="btn btn-secondary">
+    Back to Deal
+</a>
+

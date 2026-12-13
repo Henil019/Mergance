@@ -1,0 +1,64 @@
+@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Mergance</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Mergance.styles.css" asp-append-version="true" />
+</head>
+<body style="background-color: #fcfcfc;">
+    
+    <!-- Proprietary Institutional Header -->
+    <header class="bg-dark border-bottom border-dark" style="border-bottom: 2px solid #1a1a1a !important;">
+        <div class="container-fluid px-lg-5">
+            <div class="d-flex justify-content-between align-items-center py-2">
+                <div class="d-flex align-items-center gap-4">
+                    <a asp-controller="Company" asp-action="Index" class="text-decoration-none">
+                        <span class="text-white fw-bold text-uppercase" style="letter-spacing: 2px; font-size: 0.8rem; font-family: 'Times New Roman', Times, serif;">
+                            Mergance
+                        </span>
+                    </a>
+                    <nav class="d-none d-md-flex gap-4 border-start border-secondary ps-4">
+                        <a asp-controller="Company" asp-action="Index" class="text-light text-decoration-none text-uppercase fw-bold" style="font-size: 0.65rem; letter-spacing: 1px; opacity: 0.85;">Portfolio</a>
+                        <a asp-controller="Company" asp-action="Dashboard" class="text-light text-decoration-none text-uppercase fw-bold" style="font-size: 0.65rem; letter-spacing: 1px; opacity: 0.85;">M&A Dashboard</a>
+                        <a asp-controller="Deal" asp-action="Index" class="text-light text-decoration-none text-uppercase fw-bold" style="font-size: 0.65rem; letter-spacing: 1px; opacity: 0.85;">Transactions</a>
+                    </nav>
+                </div>
+                
+                <div>
+                    @if (Context.Session != null && !string.IsNullOrEmpty(Context.Session.GetString("Username")))
+                    {
+                        <span class="text-secondary text-uppercase fw-bold me-3" style="font-size: 0.65rem; letter-spacing: 1px;">
+                            ID: @Context.Session.GetString("Username")
+                        </span>
+                        <a asp-controller="Account" asp-action="Logout" class="btn btn-outline-light rounded-0 py-1 px-3 text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">
+                            Terminate Session
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-light rounded-0 py-1 px-3 text-uppercase fw-bold" style="font-size: 0.65rem; letter-spacing: 1px;">
+                            System Login
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div>
+        <main role="main" class="pb-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,48 @@
+﻿@model Mergance.Models.Company
+
+@{
+    ViewData["Title"] = "Remove Entity";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card border-dark rounded-0 bg-white mt-4 shadow-sm" style="border-top: 4px solid #b71c1c !important;">
+                <div class="card-header bg-transparent border-bottom border-light p-4">
+                    <div class="d-flex align-items-center">
+                        <div>
+                            <h4 class="fw-normal mb-1 text-dark" style="font-family: 'Times New Roman', Times, serif;">Execution Authorization Required</h4>
+                            <p class="mb-0 text-secondary text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">Irreversible Operation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-5">
+                        <h5 class="text-dark fw-normal mb-2" style="font-family: 'Times New Roman', Times, serif; font-size: 1.5rem;">@Model.Name</h5>
+                        <span class="border border-dark text-dark px-3 py-1 text-uppercase fw-bold" style="font-size: 0.75rem; letter-spacing: 2px;">@Model.Ticker</span>
+                    </div>
+
+                    <div class="p-4 border border-light mb-5 bg-light text-center">
+                        <p class="text-secondary mb-0" style="font-size: 0.9rem; line-height: 1.6;">
+                            Authorization is required to permanently purge this entity from the proprietary portfolio. All synchronized intelligence, financial records, and historical algorithmic assessments will be irrecoverably destroyed.
+                        </p>
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-grid gap-3 d-md-flex justify-content-md-center">
+                            <a asp-action="Index" class="btn btn-outline-dark rounded-0 px-5 py-2 text-uppercase fw-bold" style="font-size: 0.7rem; letter-spacing: 1px;">Abort Operation</a>
+                            <button type="submit" class="btn rounded-0 px-5 py-2 text-uppercase text-white fw-bold" style="background-color: #b71c1c; border-color: #b71c1c; font-size: 0.7rem; letter-spacing: 1px;">
+                                Authorize Purge
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body { background-color: #fcfcfc; }
+</style>

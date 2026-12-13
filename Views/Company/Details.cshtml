@@ -1,0 +1,188 @@
+﻿@model Mergance.Models.Company
+
+@{
+    ViewData["Title"] = Model.Name + " Intelligence";
+}
+
+@functions {
+    public string FormatCurrency(decimal amount)
+    {
+        if (Math.Abs(amount) >= 1000000000) 
+            return "$" + (amount / 1000000000).ToString("0.##") + "B";
+        if (Math.Abs(amount) >= 1000000) 
+            return "$" + (amount / 1000000).ToString("0.##") + "M";
+        return "$" + amount.ToString("N0");
+    }
+}
+
+<div class="container py-5 px-lg-5">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-end mb-4 border-bottom border-dark pb-3">
+        <div>
+            <h1 class="fw-normal mb-2 text-dark" style="font-family: 'Times New Roman', Times, serif;">
+                @Model.Name 
+                <span class="border border-dark text-dark px-2 py-1 fs-6 ms-3 fw-bold align-middle" style="letter-spacing: 1px;">@Model.Ticker</span>
+            </h1>
+            <p class="text-secondary mb-0 small text-uppercase" style="letter-spacing: 1px;">
+                <strong>Region:</strong> @Model.Country &nbsp;&nbsp;|&nbsp;&nbsp; 
+                <strong>Sector:</strong> @Model.Industry &nbsp;&nbsp;|&nbsp;&nbsp; 
+                <a href="@Model.Website" target="_blank" class="text-dark text-decoration-none border-bottom border-dark">@Model.Website</a>
+            </p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-outline-dark rounded-0 px-4 text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Update Profile</a>
+            <a asp-action="Index" class="btn btn-dark rounded-0 px-4 text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Return to Portfolio</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Left Column: Details & Financials -->
+        <div class="col-lg-8">
+            <!-- About Section -->
+            <div class="card border-dark rounded-0 mb-4 bg-white">
+                <div class="card-body p-4 p-xl-5">
+                    <h5 class="fw-normal border-bottom border-light pb-3 mb-4 text-dark text-uppercase" style="letter-spacing: 1px; font-size: 0.85rem;">Corporate Overview</h5>
+                    <p class="text-secondary mb-0" style="line-height: 1.8; font-size: 0.9rem;">
+                        @(string.IsNullOrEmpty(Model.Description) ? "No corporate overview available for this entity." : Model.Description)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Financials Section -->
+            <div class="card border-dark rounded-0 mb-4 bg-white">
+                <div class="card-body p-4 p-xl-5">
+                    <h5 class="fw-normal border-bottom border-light pb-3 mb-4 text-dark text-uppercase" style="letter-spacing: 1px; font-size: 0.85rem;">Financial Position</h5>
+                    
+                    <div class="row g-4">
+                        <div class="col-sm-4 border-end border-light">
+                            <div class="p-2">
+                                <small class="text-muted fw-bold d-block mb-2 text-uppercase" style="letter-spacing: 1px; font-size: 0.65rem;">Total Revenue</small>
+                                <h4 class="mb-0 text-dark fw-normal" style="font-family: 'Times New Roman', Times, serif;">@FormatCurrency(Model.Revenue)</h4>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 border-end border-light">
+                            <div class="p-2">
+                                <small class="text-muted fw-bold d-block mb-2 text-uppercase" style="letter-spacing: 1px; font-size: 0.65rem;">Net Income</small>
+                                <h4 class="mb-0 fw-normal" style="font-family: 'Times New Roman', Times, serif; color: #1b5e20;">@FormatCurrency(Model.Profit)</h4>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="p-2">
+                                <small class="text-muted fw-bold d-block mb-2 text-uppercase" style="letter-spacing: 1px; font-size: 0.65rem;">Cash & Equivalents</small>
+                                <h4 class="mb-0 fw-normal text-dark" style="font-family: 'Times New Roman', Times, serif;">@FormatCurrency(Model.Cash)</h4>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 border-end border-light border-top pt-4">
+                            <div class="p-2">
+                                <small class="text-muted fw-bold d-block mb-2 text-uppercase" style="letter-spacing: 1px; font-size: 0.65rem;">Total Debt</small>
+                                <h4 class="mb-0 fw-normal" style="font-family: 'Times New Roman', Times, serif; color: #b71c1c;">@FormatCurrency(Model.Debt)</h4>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 border-end border-light border-top pt-4">
+                            <div class="p-2">
+                                <small class="text-muted fw-bold d-block mb-2 text-uppercase" style="letter-spacing: 1px; font-size: 0.65rem;">YOY Growth</small>
+                                <h4 class="mb-0 fw-normal @(Model.GrowthRate > 0 ? "text-success-corporate" : Model.GrowthRate < 0 ? "text-danger-corporate" : "text-dark")" style="font-family: 'Times New Roman', Times, serif;">@Model.GrowthRate.ToString("0.##")%</h4>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 border-top border-light pt-4">
+                            <div class="p-2">
+                                <small class="text-muted fw-bold d-block mb-2 text-uppercase" style="letter-spacing: 1px; font-size: 0.65rem;">Operating Margin</small>
+                                <h4 class="mb-0 fw-normal text-dark" style="font-family: 'Times New Roman', Times, serif;">@Model.ProfitMargin.ToString("0.##")%</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Analysis Section -->
+            <div class="card border-dark rounded-0 bg-white">
+                <div class="card-body p-4 p-xl-5">
+                    <h5 class="fw-normal border-bottom border-light pb-3 mb-4 text-dark text-uppercase" style="letter-spacing: 1px; font-size: 0.85rem;">Algorithmic Assessment</h5>
+                    <div class="d-flex flex-column gap-3">
+                        @if (Model.GrowthRate > 10)
+                        {
+                            <div class="d-flex align-items-center bg-light border-start border-4 p-3" style="border-color: #1b5e20 !important;">
+                                <span class="me-3 fs-5" style="color: #1b5e20; line-height: 1;">âœ“</span>
+                                <span class="text-dark small text-uppercase" style="letter-spacing: 1px;">Strong Revenue Expansion Identified</span>
+                            </div>
+                        }
+                        else if (Model.GrowthRate > 0)
+                        {
+                            <div class="d-flex align-items-center bg-light border-start border-4 p-3" style="border-color: #424242 !important;">
+                                <span class="me-3 fs-5" style="color: #424242; line-height: 1;">â†’</span>
+                                <span class="text-dark small text-uppercase" style="letter-spacing: 1px;">Moderate Revenue Stability</span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="d-flex align-items-center bg-light border-start border-4 p-3" style="border-color: #b71c1c !important;">
+                                <span class="me-3 fs-5" style="color: #b71c1c; line-height: 1;">âš </span>
+                                <span class="text-dark small text-uppercase" style="letter-spacing: 1px;">Revenue Contraction Warning</span>
+                            </div>
+                        }
+
+                        @if (Model.ProfitMargin > 15)
+                        {
+                            <div class="d-flex align-items-center bg-light border-start border-4 p-3" style="border-color: #1b5e20 !important;">
+                                <span class="me-3 fs-5" style="color: #1b5e20; line-height: 1;">âœ“</span>
+                                <span class="text-dark small text-uppercase" style="letter-spacing: 1px;">Favorable Margin Profile</span>
+                            </div>
+                        }
+                        else if (Model.ProfitMargin > 0)
+                        {
+                            <div class="d-flex align-items-center bg-light border-start border-4 p-3" style="border-color: #424242 !important;">
+                                <span class="me-3 fs-5" style="color: #424242; line-height: 1;">â†’</span>
+                                <span class="text-dark small text-uppercase" style="letter-spacing: 1px;">Adequate Margin Profile</span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="d-flex align-items-center bg-light border-start border-4 p-3" style="border-color: #b71c1c !important;">
+                                <span class="me-3 fs-5" style="color: #b71c1c; line-height: 1;">âš </span>
+                                <span class="text-dark small text-uppercase" style="letter-spacing: 1px;">Negative Margin Flagged</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: News -->
+        <div class="col-lg-4">
+            <div class="card border-dark rounded-0 h-100 bg-white">
+                <div class="card-header bg-transparent border-bottom border-light p-4">
+                    <h5 class="fw-normal mb-0 text-dark text-uppercase" style="letter-spacing: 1px; font-size: 0.85rem;">Market Intelligence</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        @if (ViewBag.News != null)
+                        {
+                            foreach (var news in ViewBag.News)
+                            {
+                                <a href="@news.Link" target="_blank" class="list-group-item list-group-item-action p-4 border-bottom border-light">
+                                    <h6 class="fw-normal text-dark mb-3" style="font-family: 'Times New Roman', Times, serif; font-size: 1.1rem; line-height: 1.4;">@news.Title</h6>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <small class="text-secondary text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">@news.PublishedDate.ToString("MMM dd, yyyy")</small>
+                                        <span class="text-dark small text-uppercase fw-bold" style="font-size: 0.65rem; letter-spacing: 1px;">Read &rarr;</span>
+                                    </div>
+                                </a>
+                            }
+                        }
+                        else
+                        {
+                            <div class="p-5 text-muted text-center">
+                                <span class="d-block mb-3 text-uppercase" style="letter-spacing: 1px; font-size: 0.75rem;">No intelligence feeds active.</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body { background-color: #fcfcfc; }
+    .text-success-corporate { color: #1b5e20 !important; }
+    .text-danger-corporate { color: #b71c1c !important; }
+</style>

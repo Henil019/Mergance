@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = "Terminal Access";
+}
+
+<div class="container py-5 px-lg-5">
+    <div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+        <div class="col-lg-5">
+            <div class="card border-dark rounded-0 bg-white shadow-sm mt-4">
+                <div class="card-header bg-transparent border-bottom border-light p-4">
+                    <h4 class="fw-normal mb-1 text-dark" style="font-family: 'Times New Roman', Times, serif;">Terminal Login</h4>
+                    <p class="mb-0 text-secondary text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">Proprietary Equities Terminal</p>
+                </div>
+                
+                <div class="card-body p-4 p-md-5">
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger rounded-0 border-dark text-danger-corporate bg-light mb-4 text-center text-uppercase fw-bold" style="font-size: 0.75rem; letter-spacing: 1px;">
+                            ⚠ @ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-action="Login" method="post">
+                        <div class="mb-4">
+                            <label class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">Authorized Username</label>
+                            <input type="text" name="username" class="form-control rounded-0 border-dark bg-white py-2" required />
+                        </div>
+
+                        <div class="mb-5">
+                            <label class="form-label text-secondary small text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.7rem;">Passcode</label>
+                            <input type="password" name="password" class="form-control rounded-0 border-dark bg-white py-2" required />
+                        </div>
+
+                        <div class="d-grid mb-4">
+                            <button type="submit" class="btn btn-dark rounded-0 py-3 text-uppercase fw-bold" style="font-size: 0.75rem; letter-spacing: 1px;">
+                                Authenticate Access
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="card-footer bg-light border-top border-light p-4 text-center">
+                    <a asp-action="Register" class="text-dark text-decoration-none text-uppercase fw-bold" style="font-size: 0.7rem; letter-spacing: 1px;">
+                        Request Terminal Credentials &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body { background-color: #fcfcfc; }
+    .text-danger-corporate { color: #b71c1c !important; }
+    .form-control:focus {
+        border-color: #1a1a1a !important;
+        box-shadow: none !important;
+    }
+</style>

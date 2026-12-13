@@ -1,0 +1,159 @@
+﻿@model Mergance.Models.Company
+
+@{
+    ViewData["Title"] = "Algorithmic Analysis - " + Model.Name;
+}
+
+<div class="container py-5 px-lg-5">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-end mb-4 border-bottom border-dark pb-3">
+        <div>
+            <h2 class="fw-normal mb-1 text-dark" style="font-family: 'Times New Roman', Times, serif; letter-spacing: -0.5px;">Algorithmic Assessment</h2>
+            <p class="text-secondary mb-0 text-uppercase" style="letter-spacing: 1px; font-size: 0.75rem;">
+                <strong class="text-dark">@Model.Name</strong> &nbsp;|&nbsp; @Model.Ticker
+            </p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-outline-dark rounded-0 px-4 py-2 text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">Return to Portfolio</a>
+        </div>
+    </div>
+
+    <!-- Top Grid: Overall Signal & Scoring -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            @{
+                var signalColor = ViewBag.OverallSignal == "Positive" || ViewBag.OverallSignal == "Strong Buy" ? "#1b5e20" : 
+                                  ViewBag.OverallSignal == "Negative" || ViewBag.OverallSignal == "Sell" ? "#b71c1c" : "#424242";
+                var borderClass = ViewBag.OverallSignal == "Positive" || ViewBag.OverallSignal == "Strong Buy" ? "border-success-corporate" : 
+                                  ViewBag.OverallSignal == "Negative" || ViewBag.OverallSignal == "Sell" ? "border-danger-corporate" : "border-dark";
+            }
+            <div class="card rounded-0 h-100 bg-white border-0" style="border-top: 4px solid @signalColor !important; box-shadow: 0 2px 10px rgba(0,0,0,0.03);">
+                <div class="card-body text-center p-5 d-flex flex-column justify-content-center border border-light border-top-0">
+                    <h6 class="text-secondary fw-bold mb-3 text-uppercase" style="letter-spacing: 2px;">Aggregate Signal Directive</h6>
+                    <h1 class="display-5 fw-normal mb-0" style="font-family: 'Times New Roman', Times, serif; color: @signalColor;">
+                        @ViewBag.OverallSignal
+                    </h1>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-dark rounded-0 h-100 bg-white">
+                <div class="card-header bg-transparent border-bottom border-light p-4 pb-3">
+                    <h6 class="fw-normal mb-0 text-dark text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Evaluation Matrix</h6>
+                </div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush">
+                        @foreach (string item in ViewBag.ScoreBreakdown)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent px-0 border-light py-3 text-secondary text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">
+                                <span>@item.Split(':')[0]</span>
+                                <span class="border border-dark text-dark fw-bold px-2 py-1">@item.Split(':')[1].Trim()</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Middle Grid: Financials & News -->
+    <div class="row g-4 mb-4">
+        <!-- Financial Performance -->
+        <div class="col-md-6">
+            <div class="card border-dark rounded-0 h-100 bg-white">
+                <div class="card-header bg-transparent border-bottom border-light p-4 pb-3">
+                    <h6 class="fw-normal mb-0 text-dark text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Financial Integrity</h6>
+                </div>
+                <div class="card-body p-4 p-xl-5">
+                    <div class="d-flex justify-content-between mb-5">
+                        <div class="border-start border-4 ps-3 py-1" style="border-color: #1a1a1a !important;">
+                            <small class="text-secondary fw-bold d-block mb-1 text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">YOY Expansion</small>
+                            <h3 class="mb-0 text-dark fw-normal" style="font-family: 'Times New Roman', Times, serif;">@Model.GrowthRate%</h3>
+                        </div>
+                        <div class="border-start border-4 ps-3 py-1 text-end" style="border-color: #1a1a1a !important;">
+                            <small class="text-secondary fw-bold d-block mb-1 text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">Operating Margin</small>
+                            <h3 class="mb-0 text-dark fw-normal" style="font-family: 'Times New Roman', Times, serif;">@Model.ProfitMargin%</h3>
+                        </div>
+                    </div>
+
+                    <h6 class="fw-bold mb-4 text-secondary text-uppercase border-bottom border-light pb-2" style="font-size: 0.7rem; letter-spacing: 1px;">Identified Tailwinds</h6>
+                    <div class="d-flex flex-column gap-3">
+                        @foreach (string reason in ViewBag.Reasons)
+                        {
+                            <div class="d-flex align-items-start">
+                                <span class="me-2 mt-1" style="color: #1b5e20;">â–¶</span>
+                                <span class="text-dark small" style="line-height: 1.6;">@reason</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- News Analysis -->
+        <div class="col-md-6">
+            <div class="card border-dark rounded-0 h-100 bg-white">
+                <div class="card-header bg-transparent border-bottom border-light p-4 pb-3">
+                    <h6 class="fw-normal mb-0 text-dark text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Sentiment & Intelligence</h6>
+                </div>
+                <div class="card-body p-4 p-xl-5">
+                    <div class="row text-center g-0 border border-light mb-5">
+                        <div class="col-4 border-end border-light">
+                            <div class="p-3">
+                                <h3 class="mb-1 text-dark fw-normal" style="font-family: 'Times New Roman', Times, serif;">@ViewBag.TotalNews</h3>
+                                <small class="text-secondary fw-bold text-uppercase" style="font-size: 0.65rem; letter-spacing: 1px;">Total Feeds</small>
+                            </div>
+                        </div>
+                        <div class="col-4 border-end border-light">
+                            <div class="p-3">
+                                <h3 class="mb-1 fw-normal" style="font-family: 'Times New Roman', Times, serif; color: #1b5e20;">@ViewBag.PositiveNews</h3>
+                                <small class="fw-bold text-uppercase" style="color: #1b5e20; font-size: 0.65rem; letter-spacing: 1px;">Favorable</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-3">
+                                <h3 class="mb-1 fw-normal" style="font-family: 'Times New Roman', Times, serif; color: #b71c1c;">@ViewBag.NegativeNews</h3>
+                                <small class="fw-bold text-uppercase" style="color: #b71c1c; font-size: 0.65rem; letter-spacing: 1px;">Adverse</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (ViewBag.Risks != null)
+                    {
+                        <h6 class="fw-bold mb-4 text-uppercase border-bottom border-light pb-2" style="color: #b71c1c; font-size: 0.7rem; letter-spacing: 1px;">Identified Headwinds & Risks</h6>
+                        <ul class="list-unstyled mb-0">
+                            @foreach (var risk in ViewBag.Risks)
+                            {
+                                <li class="d-flex align-items-start mb-3">
+                                    <span class="me-2 mt-1" style="color: #b71c1c;">â–¶</span> 
+                                    <span class="text-dark small" style="line-height: 1.6;">@risk</span>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Analysis Details -->
+    @if (ViewBag.AIAnalysis != null)
+    {
+        <div class="card border-dark rounded-0 mt-4 bg-white shadow-sm">
+            <div class="card-header border-bottom border-dark bg-dark text-white p-4 pb-3">
+                <div class="d-flex align-items-center">
+                    <h6 class="fw-normal mb-0 text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">Large Language Model Execution Transcript</h6>
+                </div>
+            </div>
+            <div class="card-body p-4 p-md-5 text-dark bg-light" style="line-height: 1.8; font-family: 'Times New Roman', Times, serif; font-size: 1.05rem;">
+                @Html.Raw(ViewBag.AIAnalysis.Replace("\n", "<br/>"))
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    body { background-color: #fcfcfc; }
+    .border-success-corporate { border-color: #1b5e20 !important; }
+    .border-danger-corporate { border-color: #b71c1c !important; }
+</style>

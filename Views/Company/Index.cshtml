@@ -1,0 +1,136 @@
+﻿@model IEnumerable<Mergance.Models.Company>
+
+@{
+    ViewData["Title"] = "Company Portfolio";
+}
+
+@functions {
+    public string FormatCurrency(decimal amount)
+    {
+        if (Math.Abs(amount) >= 1000000000) 
+            return "$" + (amount / 1000000000).ToString("0.##") + "B";
+        if (Math.Abs(amount) >= 1000000) 
+            return "$" + (amount / 1000000).ToString("0.##") + "M";
+        return "$" + amount.ToString("N0");
+    }
+}
+
+<div class="container py-5 px-lg-5">
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-end mb-5 border-bottom border-dark pb-3">
+        <div>
+            <h2 class="fw-normal mb-1 text-dark" style="font-family: 'Times New Roman', Times, serif; letter-spacing: -0.5px;">Equities Portfolio</h2>
+            <p class="text-secondary mb-0 small text-uppercase" style="letter-spacing: 1px;">Proprietary M&A Intelligence</p>
+        </div>
+        <a asp-action="Create" class="btn btn-dark rounded-0 px-4 py-2 text-uppercase" style="font-size: 0.75rem; letter-spacing: 1px;">
+            Add Entity
+        </a>
+    </div>
+
+    <!-- Corporate Grid Layout -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 border-dark rounded-0 bg-white corporate-card">
+                    <div class="card-body p-4 p-xl-5">
+                        <!-- Top Section -->
+                        <div class="d-flex justify-content-between align-items-start mb-4">
+                            <div>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="text-decoration-none">
+                                    <h4 class="card-title fw-normal mb-1 text-dark" style="font-family: 'Times New Roman', Times, serif;">@item.Name</h4>
+                                </a>
+                                <div class="d-flex align-items-center gap-2 mt-2">
+                                    <span class="border border-dark text-dark px-2 py-1 small fw-bold" style="font-size: 0.7rem; letter-spacing: 1px;">@item.Ticker</span>
+                                    <span class="text-secondary small" style="font-size: 0.75rem;">@item.Industry</span>
+                                </div>
+                            </div>
+                            <!-- Three dot menu -->
+                            <div class="dropdown">
+                                <button class="btn btn-link text-dark p-0 text-decoration-none fs-4" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="line-height: 1;">
+                                    &#8942;
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end rounded-0 border-dark shadow-sm">
+                                    <li><a class="dropdown-item small text-uppercase" style="letter-spacing: 0.5px;" asp-action="Edit" asp-route-id="@item.Id">Edit Entity</a></li>
+                                    <li><a class="dropdown-item small text-uppercase" style="letter-spacing: 0.5px;" asp-action="Details" asp-route-id="@item.Id">View Details</a></li>
+                                    <li><hr class="dropdown-divider border-dark"></li>
+                                    <li><a class="dropdown-item small text-uppercase text-danger" style="letter-spacing: 0.5px;" asp-action="Delete" asp-route-id="@item.Id">Remove</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Truncated Description -->
+                        <p class="card-text text-secondary mb-4" style="font-size: 0.85rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                            @(string.IsNullOrEmpty(item.Description) ? "No abstract available for this entity." : item.Description)
+                        </p>
+
+                        <!-- Minimalist Financial Stats Grid -->
+                        <div class="border-top border-bottom border-light py-3 mb-4">
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <small class="text-muted text-uppercase d-block mb-1" style="font-size: 0.65rem; letter-spacing: 1px;">Revenue</small>
+                                    <span class="text-dark fw-normal fs-5">@FormatCurrency(item.Revenue)</span>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted text-uppercase d-block mb-1" style="font-size: 0.65rem; letter-spacing: 1px;">Net Profit</small>
+                                    <span class="text-dark fw-normal fs-5">@FormatCurrency(item.Profit)</span>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted text-uppercase d-block mb-1" style="font-size: 0.65rem; letter-spacing: 1px;">Growth YOY</small>
+                                    <span class="fw-normal fs-5 @(item.GrowthRate > 0 ? "text-success-corporate" : item.GrowthRate < 0 ? "text-danger-corporate" : "text-dark")">
+                                        @(item.GrowthRate > 0 ? "+" : "")@item.GrowthRate.ToString("0.##")%
+                                    </span>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted text-uppercase d-block mb-1" style="font-size: 0.65rem; letter-spacing: 1px;">Margin</small>
+                                    <span class="text-dark fw-normal fs-5">@item.ProfitMargin.ToString("0.##")%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sharp Action Buttons -->
+                    <div class="card-footer bg-transparent border-0 p-4 p-xl-5 pt-0">
+                        <div class="d-grid gap-2">
+                            <a asp-controller="Company" asp-action="Analysis" asp-route-ticker="@item.Ticker" class="btn btn-dark rounded-0 text-uppercase w-100 py-2" style="font-size: 0.75rem; letter-spacing: 1px;">
+                                Execute Analysis
+                            </a>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <a asp-action="Financials" asp-route-ticker="@item.Ticker" class="btn btn-outline-dark rounded-0 text-uppercase w-100 py-2" style="font-size: 0.65rem; letter-spacing: 1px;">
+                                        Fetch Financials
+                                    </a>
+                                </div>
+                                <div class="col-6">
+                                    <a asp-action="News" asp-route-ticker="@item.Ticker" class="btn btn-outline-dark rounded-0 text-uppercase w-100 py-2" style="font-size: 0.65rem; letter-spacing: 1px;">
+                                        Fetch News
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #fcfcfc;
+    }
+    .corporate-card {
+        border-color: #e0e0e0 !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .corporate-card:hover {
+        border-color: #1a1a1a !important;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
+    }
+    .text-success-corporate {
+        color: #1b5e20 !important; /* Deep forest green */
+    }
+    .text-danger-corporate {
+        color: #b71c1c !important; /* Deep crimson */
+    }
+</style>

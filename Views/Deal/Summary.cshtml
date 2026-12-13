@@ -1,0 +1,127 @@
+@{
+    ViewData["Title"] = "Executive Summary";
+    var deal = ViewBag.Deal;
+    var companies = ViewBag.Companies;
+
+    string FormatCurrency(decimal amount)
+    {
+        if (Math.Abs(amount) >= 1000000000) 
+            return "$" + (amount / 1000000000).ToString("0.##") + "B";
+        if (Math.Abs(amount) >= 1000000) 
+            return "$" + (amount / 1000000).ToString("0.##") + "M";
+        return "$" + amount.ToString("N0");
+    }
+}
+
+<div class="container py-5 px-lg-5">
+    <div class="card border-dark rounded-0 bg-white shadow-sm mb-5">
+        
+        <!-- Report Header -->
+        <div class="card-header bg-dark text-white p-5 border-bottom-0 rounded-0">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="fw-normal mb-2 text-uppercase" style="letter-spacing: 2px; font-size: 0.8rem; color: #a8a8a8;">Executive Summary Report</h5>
+                    <h1 class="fw-normal mb-0" style="font-family: 'Times New Roman', Times, serif;">@deal.DealName</h1>
+                </div>
+                <div class="text-end">
+                    <span class="border border-light px-3 py-1 fw-bold text-uppercase" style="letter-spacing: 1px; font-size: 0.75rem;">@deal.DealType</span>
+                    <p class="mb-0 mt-2 text-uppercase" style="font-size: 0.7rem; letter-spacing: 1px; color: #a8a8a8;">Generated: @DateTime.Now.ToString("MMM dd, yyyy")</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body p-5">
+            <!-- Strategic Overview -->
+            <div class="row mb-5">
+                <div class="col-md-3 border-end border-light">
+                    <small class="text-secondary fw-bold text-uppercase d-block mb-1" style="font-size: 0.7rem; letter-spacing: 1px;">Sector Focus</small>
+                    <p class="text-dark fw-normal mb-0 fs-5" style="font-family: 'Times New Roman', Times, serif;">@deal.Industry</p>
+                </div>
+                <div class="col-md-9 ps-md-4">
+                    <small class="text-secondary fw-bold text-uppercase d-block mb-2" style="font-size: 0.7rem; letter-spacing: 1px;">Strategic Rationale</small>
+                    <p class="text-dark mb-0" style="font-size: 0.95rem; line-height: 1.8;">
+                        @(string.IsNullOrEmpty(deal.Description) ? "No rationale provided." : deal.Description)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Target Analysis Table -->
+            <h5 class="fw-bold mb-4 text-dark text-uppercase border-bottom border-dark pb-2" style="font-size: 0.8rem; letter-spacing: 1px;">Comparative Target Analysis</h5>
+
+            @if (companies.Count == 0)
+            {
+                <div class="text-center p-5 border border-light bg-light">
+                    <span class="text-secondary text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.8rem;">No target entities associated.</span>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-bordered border-dark align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="py-3 px-3 text-dark small text-uppercase fw-bold border-dark" style="letter-spacing: 1px; font-size: 0.65rem;">Target Entity</th>
+                                <th class="py-3 px-3 text-dark small text-uppercase fw-bold text-end border-dark" style="letter-spacing: 1px; font-size: 0.65rem;">Revenue</th>
+                                <th class="py-3 px-3 text-dark small text-uppercase fw-bold text-end border-dark" style="letter-spacing: 1px; font-size: 0.65rem;">Net Profit</th>
+                                <th class="py-3 px-3 text-dark small text-uppercase fw-bold text-end border-dark" style="letter-spacing: 1px; font-size: 0.65rem;">YOY Grwth</th>
+                                <th class="py-3 px-3 text-dark small text-uppercase fw-bold text-end border-dark" style="letter-spacing: 1px; font-size: 0.65rem;">Margin</th>
+                                <th class="py-3 px-3 text-dark small text-uppercase fw-bold text-center border-dark" style="letter-spacing: 1px; font-size: 0.65rem;">Sentiment (F/A)</th>
+                                <th class="py-3 px-3 text-dark small text-uppercase fw-bold text-center border-dark" style="letter-spacing: 1px; font-size: 0.65rem;">Signal</th>
+                                <th class="py-3 px-3 text-dark small text-uppercase fw-bold text-center border-dark" style="letter-spacing: 1px; font-size: 0.65rem;">Score</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var company in companies)
+                            {
+                                <tr>
+                                    <td class="py-3 px-3 border-dark">
+                                        <h6 class="mb-1 fw-normal text-dark" style="font-family: 'Times New Roman', Times, serif; font-size: 1rem;">@company.Name</h6>
+                                        <span class="text-secondary fw-bold" style="font-size: 0.65rem; letter-spacing: 1px;">@company.Ticker</span>
+                                    </td>
+                                    <td class="py-3 px-3 text-end text-dark fw-normal fs-6 border-dark">@FormatCurrency(company.Revenue)</td>
+                                    <td class="py-3 px-3 text-end fw-normal fs-6 border-dark" style="color: #1b5e20;">@FormatCurrency(company.Profit)</td>
+                                    <td class="py-3 px-3 text-end fw-normal fs-6 border-dark @(company.GrowthRate > 0 ? "text-success-corporate" : "text-danger-corporate")">
+                                        @(company.GrowthRate > 0 ? "+" : "")@company.GrowthRate.ToString("0.##")%
+                                    </td>
+                                    <td class="py-3 px-3 text-end fw-normal fs-6 border-dark @(company.ProfitMargin > 0 ? "text-success-corporate" : "text-danger-corporate")">
+                                        @company.ProfitMargin.ToString("0.##")%
+                                    </td>
+                                    <td class="py-3 px-3 text-center border-dark">
+                                        <span class="fw-bold" style="font-size: 0.75rem; color: #1b5e20;">@ViewBag.PositiveNews[company.Id]</span>
+                                        <span class="mx-1 text-muted">/</span>
+                                        <span class="fw-bold" style="font-size: 0.75rem; color: #b71c1c;">@ViewBag.NegativeNews[company.Id]</span>
+                                    </td>
+                                    <td class="py-3 px-3 text-center border-dark">
+                                        @{
+                                            var signal = ViewBag.Signals[company.Id]?.ToString();
+                                            var signalColor = signal == "Positive" || signal == "Strong Buy" ? "#1b5e20" : 
+                                                              signal == "Negative" || signal == "Sell" ? "#b71c1c" : "#424242";
+                                        }
+                                        <span class="text-uppercase fw-bold" style="font-size: 0.65rem; letter-spacing: 1px; color: @signalColor;">@signal</span>
+                                    </td>
+                                    <td class="py-3 px-3 text-center border-dark">
+                                        <div class="d-flex flex-column align-items-center">
+                                            <h6 class="mb-0 fw-normal text-dark" style="font-family: 'Times New Roman', Times, serif;">@ViewBag.Scores[company.Id]<span class="text-secondary" style="font-size: 0.6rem;">/100</span></h6>
+                                            <small class="text-muted text-uppercase fw-bold" style="font-size: 0.55rem; letter-spacing: 1px;">@ViewBag.Categories[company.Id]</small>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+        <div class="card-footer bg-transparent border-top-0 p-4 text-center">
+             <a asp-action="Details" asp-route-id="@deal.Id" class="btn btn-outline-dark rounded-0 px-5 py-2 text-uppercase fw-bold" style="font-size: 0.75rem; letter-spacing: 1px;">
+                Return to Transaction
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    body { background-color: #fcfcfc; }
+    .text-success-corporate { color: #1b5e20 !important; }
+    .text-danger-corporate { color: #b71c1c !important; }
+</style>
